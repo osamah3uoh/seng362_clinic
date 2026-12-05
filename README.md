@@ -42,6 +42,8 @@ seng362_clinic/
 5. Click Import, choose `database.sql` from this folder and click Go.
 6. Open `http://localhost/seng362_clinic/public/index.php`.
 
+Importing `database.sql` drops and recreates the `clinic_booking` database. This gives a clean setup every time. Any existing data in that database is replaced.
+
 Database settings are in `config/db.php`: host `localhost`, user `root`, password empty, database `clinic_booking`. These are the default XAMPP values.
 
 ## Test account
@@ -70,6 +72,22 @@ php tests/run_tests.php
 ```
 
 The script sends real HTTP requests with cookies and writes the result to `docs/test_report.md`. The first real run is kept in `docs/test_report_first_run.md`.
+
+For the deeper audit with 28 extra checks (static files, 404, XSS, SQL injection, access control, stale forms and error messages):
+
+```
+php tests/audit.php
+```
+
+It writes `docs/audit_report.md`. The first real audit run is kept in `docs/audit_report_first_run.md`.
+
+For edge cases (invalid dates, invalid times, overlong text and Arabic text):
+
+```
+php tests/edge_cases.php
+```
+
+It writes `docs/edge_cases_report.md`.
 
 ## Lighthouse
 

@@ -1,4 +1,5 @@
-CREATE DATABASE IF NOT EXISTS clinic_booking;
+DROP DATABASE IF EXISTS clinic_booking;
+CREATE DATABASE clinic_booking;
 USE clinic_booking;
 
 CREATE TABLE IF NOT EXISTS users (
