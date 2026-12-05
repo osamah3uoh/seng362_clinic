@@ -13,12 +13,12 @@ $status = oldOr('status', $appointment['status']);
     <input type="hidden" name="id" value="<?php echo (int)$appointment['id']; ?>">
     <div class="field">
       <label for="patient_name">Patient name</label>
-      <input type="text" id="patient_name" name="patient_name" value="<?php echo e($patientName); ?>" required>
+      <input type="text" id="patient_name" name="patient_name" value="<?php echo e($patientName); ?>" maxlength="100" required>
       <span class="field-error" data-for="patient_name"></span>
     </div>
     <div class="field">
       <label for="patient_email">Patient email</label>
-      <input type="email" id="patient_email" name="patient_email" value="<?php echo e($patientEmail); ?>" required>
+      <input type="email" id="patient_email" name="patient_email" value="<?php echo e($patientEmail); ?>" maxlength="150" required>
       <span class="field-error" data-for="patient_email"></span>
     </div>
     <div class="field">
@@ -36,7 +36,7 @@ $status = oldOr('status', $appointment['status']);
     <div class="field-row">
       <div class="field">
         <label for="appointment_date">Date</label>
-        <input type="date" id="appointment_date" name="appointment_date" value="<?php echo e($apptDate); ?>" required>
+        <input type="date" id="appointment_date" name="appointment_date" value="<?php echo e($apptDate); ?>" min="<?php echo date('Y-m-d'); ?>" required>
         <span class="field-error" data-for="appointment_date"></span>
       </div>
       <div class="field">
@@ -47,7 +47,7 @@ $status = oldOr('status', $appointment['status']);
     </div>
     <div class="field">
       <label for="reason">Reason for visit</label>
-      <textarea id="reason" name="reason" rows="3" required><?php echo e($reason); ?></textarea>
+      <textarea id="reason" name="reason" rows="3" maxlength="255" required><?php echo e($reason); ?></textarea>
       <span class="field-error" data-for="reason"></span>
     </div>
     <div class="field">
@@ -64,3 +64,4 @@ $status = oldOr('status', $appointment['status']);
     </div>
   </form>
 </section>
+<?php clearOld(); ?>

@@ -23,7 +23,7 @@ th { background: #e8edf3; }
 .section { page-break-after: always; }
 .section:last-child { page-break-after: auto; }
 .section-title { border-bottom: 2px solid #2563a6; padding-bottom: 4px; }
-.plan { font-size: 8px; line-height: 1.15; }
+.plan { font-size: 9px; line-height: 1.15; }
 .plan h1 { font-size: 14px; margin: 4px 0; }
 .plan h2 { font-size: 10px; margin: 6px 0 2px; }
 .plan p { margin: 1px 0; }
@@ -251,7 +251,7 @@ th { background: #e8edf3; }
 <div class="gap"></div></section>
 <section class="section "><h1 class="section-title">3. Test Report</h1><h1>Test Report</h1>
 <div class="gap"></div>
-<p>Date: 2026-12-05 05:44:01</p>
+<p>Date: 2026-12-05 06:02:32</p>
 <div class="gap"></div>
 <p>Method: PHP cURL requests against `http://127.0.0.1:8000/index.php`. Each test ran against the real PHP server and real MySQL database. The database was reset before the run.</p>
 <div class="gap"></div>
@@ -320,6 +320,118 @@ th { background: #e8edf3; }
 </ul>
 <div class="gap"></div>
 <p>Both runs are shown. The final report is in `test_report.md`.</p>
+<div class="gap"></div></section>
+<section class="section "><h1 class="section-title">3c. Extended Audit Report</h1><h1>Extended Audit Report</h1>
+<div class="gap"></div>
+<p>Date: 2026-12-05 06:02:36</p>
+<div class="gap"></div>
+<p>Method: real HTTP requests with PHP cURL against `http://127.0.0.1:8000/index.php` and the real MySQL database. This audit checks edge cases, access control, XSS, SQL injection, static files and error messages.</p>
+<div class="gap"></div>
+<p>Total checks: 28. Passed: 28. Failed: 0.</p>
+<div class="gap"></div>
+<table>
+<tr><th>#</th><th>Check</th><th>Actual result</th><th>Result</th></tr>
+<tr><td>1</td><td>Static CSS loads</td><td>HTTP 200 style.css?, bytes 4103</td><td>PASS</td></tr>
+<tr><td>2</td><td>Static JavaScript loads</td><td>HTTP 200 validation.js?, bytes 7121</td><td>PASS</td></tr>
+<tr><td>3</td><td>Unknown page returns 404 view</td><td>HTTP 404 index.php?page=doesnotexist</td><td>PASS</td></tr>
+<tr><td>4</td><td>Owner login works</td><td>HTTP 200 index.php?page=dashboard</td><td>PASS</td></tr>
+<tr><td>5</td><td>Dashboard is protected and loads</td><td>HTTP 200 index.php?page=dashboard</td><td>PASS</td></tr>
+<tr><td>6</td><td>Appointment list loads for owner</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>7</td><td>Add form loads with four doctors</td><td>HTTP 200 index.php?page=appointments&amp;action=add, option tags: 8</td><td>PASS</td></tr>
+<tr><td>8</td><td>Edit form loads saved values</td><td>HTTP 200 index.php?page=appointments&amp;action=edit&amp;id=1</td><td>PASS</td></tr>
+<tr><td>9</td><td>Delete confirmation loads saved values</td><td>HTTP 200 index.php?page=appointments&amp;action=delete&amp;id=1</td><td>PASS</td></tr>
+<tr><td>10</td><td>Edit missing id shows error</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>11</td><td>Delete missing id shows error</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>12</td><td>Create normal appointment</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>13</td><td>Stored XSS is escaped on output</td><td>escaped: yes, raw script: no</td><td>PASS</td></tr>
+<tr><td>14</td><td>SQL injection in reason is stored as text and table survives</td><td>table exists: yes, literal text shown: yes</td><td>PASS</td></tr>
+<tr><td>15</td><td>Past date is rejected</td><td>HTTP 200 index.php?page=appointments&amp;action=add</td><td>PASS</td></tr>
+<tr><td>16</td><td>Invalid status is rejected</td><td>HTTP 200 index.php?page=appointments&amp;action=add</td><td>PASS</td></tr>
+<tr><td>17</td><td>Fake doctor id is rejected</td><td>HTTP 200 index.php?page=appointments&amp;action=add</td><td>PASS</td></tr>
+<tr><td>18</td><td>Old form values are cleared after leaving the form</td><td>value="Stale Check" present: no</td><td>PASS</td></tr>
+<tr><td>19</td><td>Second user login works</td><td>HTTP 200 index.php?page=dashboard</td><td>PASS</td></tr>
+<tr><td>20</td><td>Second user cannot open owner edit form</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>21</td><td>Second user cannot change owner appointment</td><td>reason before: "Annual checkup", after: "Annual checkup"</td><td>PASS</td></tr>
+<tr><td>22</td><td>Update missing appointment shows error, not success</td><td>HTTP 200 index.php?page=appointments, says updated: no</td><td>PASS</td></tr>
+<tr><td>23</td><td>Second user cannot delete owner appointment</td><td>row still exists: yes</td><td>PASS</td></tr>
+<tr><td>24</td><td>Delete missing appointment shows error, not success</td><td>HTTP 200 index.php?page=appointments, says deleted: no</td><td>PASS</td></tr>
+<tr><td>25</td><td>GET request cannot delete an appointment</td><td>row still exists: yes</td><td>PASS</td></tr>
+<tr><td>26</td><td>Duplicate email registration is rejected</td><td>HTTP 200 index.php?page=register</td><td>PASS</td></tr>
+<tr><td>27</td><td>Short password registration is rejected</td><td>HTTP 200 index.php?page=register</td><td>PASS</td></tr>
+<tr><td>28</td><td>Logout destroys the session</td><td>HTTP 200 index.php?page=login then HTTP 200 index.php?page=login</td><td>PASS</td></tr>
+</table>
+<div class="gap"></div>
+<p>A first run before the fixes gave 25 PASS and 3 FAIL. That output is kept in `audit_report_first_run.md`. Three bugs were found and fixed: stale form values stayed in the session, and update or delete on a missing or foreign appointment showed a success message. `Doctor::all()` was also changed from `query()` to a prepared statement.</p>
+<div class="gap"></div></section>
+<section class="section "><h1 class="section-title">3d. Extended Audit - First Run (real output)</h1><h1>Extended Audit Report - First Run (2026-12-05 05:54:50)</h1>
+<div class="gap"></div>
+<p>This is the real output of the first execution of `tests/audit.php`. It is kept to show the three failures and what was fixed afterwards.</p>
+<div class="gap"></div>
+<p>Total checks: 28. Passed: 25. Failed: 3.</p>
+<div class="gap"></div>
+<table>
+<tr><th>#</th><th>Check</th><th>Actual result</th><th>Result</th></tr>
+<tr><td>1</td><td>Static CSS loads</td><td>HTTP 200 style.css?, bytes 4103</td><td>PASS</td></tr>
+<tr><td>2</td><td>Static JavaScript loads</td><td>HTTP 200 validation.js?, bytes 5104</td><td>PASS</td></tr>
+<tr><td>3</td><td>Unknown page returns 404 view</td><td>HTTP 404 index.php?page=doesnotexist</td><td>PASS</td></tr>
+<tr><td>4</td><td>Owner login works</td><td>HTTP 200 index.php?page=dashboard</td><td>PASS</td></tr>
+<tr><td>5</td><td>Dashboard is protected and loads</td><td>HTTP 200 index.php?page=dashboard</td><td>PASS</td></tr>
+<tr><td>6</td><td>Appointment list loads for owner</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>7</td><td>Add form loads with four doctors</td><td>HTTP 200 index.php?page=appointments&amp;action=add, option tags: 8</td><td>PASS</td></tr>
+<tr><td>8</td><td>Edit form loads saved values</td><td>HTTP 200 index.php?page=appointments&amp;action=edit&amp;id=4</td><td>PASS</td></tr>
+<tr><td>9</td><td>Delete confirmation loads saved values</td><td>HTTP 200 index.php?page=appointments&amp;action=delete&amp;id=4</td><td>PASS</td></tr>
+<tr><td>10</td><td>Edit missing id shows error</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>11</td><td>Delete missing id shows error</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>12</td><td>Create normal appointment</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>13</td><td>Stored XSS is escaped on output</td><td>escaped: yes, raw script: no</td><td>PASS</td></tr>
+<tr><td>14</td><td>SQL injection in reason is stored as text and table survives</td><td>table exists: yes, literal text shown: yes</td><td>PASS</td></tr>
+<tr><td>15</td><td>Past date is rejected</td><td>HTTP 200 index.php?page=appointments&amp;action=add</td><td>PASS</td></tr>
+<tr><td>16</td><td>Invalid status is rejected</td><td>HTTP 200 index.php?page=appointments&amp;action=add</td><td>PASS</td></tr>
+<tr><td>17</td><td>Fake doctor id is rejected</td><td>HTTP 200 index.php?page=appointments&amp;action=add</td><td>PASS</td></tr>
+<tr><td>18</td><td>Old form values are cleared after leaving the form</td><td>value="Stale Check" present: yes</td><td>FAIL</td></tr>
+<tr><td>19</td><td>Second user login works</td><td>HTTP 200 index.php?page=dashboard</td><td>PASS</td></tr>
+<tr><td>20</td><td>Second user cannot open owner edit form</td><td>HTTP 200 index.php?page=appointments</td><td>PASS</td></tr>
+<tr><td>21</td><td>Second user cannot change owner appointment</td><td>reason before: "Annual checkup", after: "Annual checkup"</td><td>PASS</td></tr>
+<tr><td>22</td><td>Update missing appointment shows error, not success</td><td>HTTP 200 index.php?page=appointments, says updated: yes</td><td>FAIL</td></tr>
+<tr><td>23</td><td>Second user cannot delete owner appointment</td><td>row still exists: yes</td><td>PASS</td></tr>
+<tr><td>24</td><td>Delete missing appointment shows error, not success</td><td>HTTP 200 index.php?page=appointments, says deleted: yes</td><td>FAIL</td></tr>
+<tr><td>25</td><td>GET request cannot delete an appointment</td><td>row still exists: yes</td><td>PASS</td></tr>
+<tr><td>26</td><td>Duplicate email registration is rejected</td><td>HTTP 200 index.php?page=register</td><td>PASS</td></tr>
+<tr><td>27</td><td>Short password registration is rejected</td><td>HTTP 200 index.php?page=register</td><td>PASS</td></tr>
+<tr><td>28</td><td>Logout destroys the session</td><td>HTTP 200 index.php?page=login then HTTP 200 index.php?page=login</td><td>PASS</td></tr>
+</table>
+<div class="gap"></div>
+<h2>What was fixed</h2>
+<div class="gap"></div>
+<ul>
+<li>Stale form values stayed in the session after leaving a form. `clearOld()` now runs at the end of the login, register, add and edit views.</li>
+<li>`AppointmentController::update()` and `destroy()` did not check ownership before running. They now call `Appointment::find()` first and show "Appointment not found." when the row is missing or belongs to another user.</li>
+<li>`Doctor::all()` used `$conn-&gt;query()`. It now uses a prepared statement, so every query in the app is prepared.</li>
+</ul>
+<div class="gap"></div></section>
+<section class="section "><h1 class="section-title">3e. Edge Case Report</h1><h1>Edge Case Report</h1>
+<div class="gap"></div>
+<p>Date: 2026-12-05 06:03:19</p>
+<div class="gap"></div>
+<p>Method: real HTTP requests with PHP cURL against `http://127.0.0.1:8000/index.php` and the real MySQL database. This report checks invalid dates, invalid times, text longer than the database columns, and Arabic text.</p>
+<div class="gap"></div>
+<p>Total checks: 10. Passed: 10. Failed: 0.</p>
+<div class="gap"></div>
+<table>
+<tr><th>#</th><th>Check</th><th>Actual result</th><th>Result</th></tr>
+<tr><td>1</td><td>Owner login works</td><td>HTTP 200</td><td>PASS</td></tr>
+<tr><td>2</td><td>Invalid date 2026-13-99 is rejected</td><td>HTTP 200, no PHP error: yes, rows saved: 0</td><td>PASS</td></tr>
+<tr><td>3</td><td>Non-ISO date 05/12/2026 is rejected</td><td>HTTP 200, no PHP error: yes, rows saved: 0</td><td>PASS</td></tr>
+<tr><td>4</td><td>Invalid time 99:99 is rejected</td><td>HTTP 200, no PHP error: yes, rows saved: 0</td><td>PASS</td></tr>
+<tr><td>5</td><td>300-char patient name is rejected</td><td>HTTP 200, no PHP error: yes, rows saved: 0</td><td>PASS</td></tr>
+<tr><td>6</td><td>200-char patient email is rejected</td><td>HTTP 200, no PHP error: yes, rows saved: 0</td><td>PASS</td></tr>
+<tr><td>7</td><td>300-char reason is rejected</td><td>HTTP 200, no PHP error: yes, rows saved: 0</td><td>PASS</td></tr>
+<tr><td>8</td><td>Arabic patient name and reason are saved</td><td>HTTP 200, db name: أحمد علي</td><td>PASS</td></tr>
+<tr><td>9</td><td>150+ char login email is rejected</td><td>HTTP 200, no PHP error: yes</td><td>PASS</td></tr>
+<tr><td>10</td><td>100+ char register name is rejected</td><td>HTTP 200, no PHP error: yes</td><td>PASS</td></tr>
+</table>
+<div class="gap"></div>
+<p>The first run before the validation fixes showed PHP fatal errors for the invalid date, invalid time and overlong text. After the fixes, every invalid input is rejected with a clear message, no row is saved, and no PHP error is shown.</p>
 <div class="gap"></div></section>
 <section class="section "><h1 class="section-title">4. Lighthouse Results</h1><h1>Lighthouse Results</h1>
 <div class="gap"></div>

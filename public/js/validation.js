@@ -12,12 +12,33 @@
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     }
 
+    function tooLong(value, max) {
+        return value.length > max;
+    }
+
+    function isValidDate(value) {
+        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        if (!match) {
+            return false;
+        }
+        var date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+        return date.getFullYear() === Number(match[1]) && date.getMonth() === Number(match[2]) - 1 && date.getDate() === Number(match[3]);
+    }
+
+    function isValidTime(value) {
+        var match = /^(\d{2}):(\d{2})$/.exec(value);
+        return !!match && Number(match[1]) < 24 && Number(match[2]) < 60;
+    }
+
     function checkLogin(form) {
         var ok = true;
         var email = form.elements.email;
         var password = form.elements.password;
         if (!email.value.trim()) {
             showError(email, 'Email is required.');
+            ok = false;
+        } else if (tooLong(email.value.trim(), 150)) {
+            showError(email, 'Email is too long (max 150 characters).');
             ok = false;
         } else if (!isEmail(email.value.trim())) {
             showError(email, 'Enter a valid email.');
@@ -43,11 +64,17 @@
         if (!name.value.trim()) {
             showError(name, 'Name is required.');
             ok = false;
+        } else if (tooLong(name.value.trim(), 100)) {
+            showError(name, 'Name is too long (max 100 characters).');
+            ok = false;
         } else {
             showError(name, '');
         }
         if (!email.value.trim()) {
             showError(email, 'Email is required.');
+            ok = false;
+        } else if (tooLong(email.value.trim(), 150)) {
+            showError(email, 'Email is too long (max 150 characters).');
             ok = false;
         } else if (!isEmail(email.value.trim())) {
             showError(email, 'Enter a valid email.');
@@ -83,10 +110,19 @@
         if (!patientName.value.trim()) {
             showError(patientName, 'Patient name is required.');
             ok = false;
+        } else if (tooLong(patientName.value.trim(), 100)) {
+            showError(patientName, 'Patient name is too long (max 100 characters).');
+            ok = false;
         } else {
             showError(patientName, '');
         }
-        if (!isEmail(patientEmail.value.trim())) {
+        if (!patientEmail.value.trim()) {
+            showError(patientEmail, 'Enter a valid patient email.');
+            ok = false;
+        } else if (tooLong(patientEmail.value.trim(), 150)) {
+            showError(patientEmail, 'Patient email is too long (max 150 characters).');
+            ok = false;
+        } else if (!isEmail(patientEmail.value.trim())) {
             showError(patientEmail, 'Enter a valid patient email.');
             ok = false;
         } else {
@@ -101,6 +137,9 @@
         if (!date.value) {
             showError(date, 'Appointment date is required.');
             ok = false;
+        } else if (!isValidDate(date.value)) {
+            showError(date, 'Enter a valid date.');
+            ok = false;
         } else if (date.value < today) {
             showError(date, 'Date cannot be in the past.');
             ok = false;
@@ -110,11 +149,17 @@
         if (!time.value) {
             showError(time, 'Appointment time is required.');
             ok = false;
+        } else if (!isValidTime(time.value)) {
+            showError(time, 'Enter a valid time.');
+            ok = false;
         } else {
             showError(time, '');
         }
         if (!reason.value.trim()) {
             showError(reason, 'Reason is required.');
+            ok = false;
+        } else if (tooLong(reason.value.trim(), 255)) {
+            showError(reason, 'Reason is too long (max 255 characters).');
             ok = false;
         } else {
             showError(reason, '');

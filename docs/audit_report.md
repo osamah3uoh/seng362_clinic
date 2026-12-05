@@ -1,0 +1,40 @@
+# Extended Audit Report
+
+Date: 2026-12-05 06:02:36
+
+Method: real HTTP requests with PHP cURL against `http://127.0.0.1:8000/index.php` and the real MySQL database. This audit checks edge cases, access control, XSS, SQL injection, static files and error messages.
+
+Total checks: 28. Passed: 28. Failed: 0.
+
+| # | Check | Actual result | Result |
+| --- | --- | --- | --- |
+| 1 | Static CSS loads | HTTP 200 style.css?, bytes 4103 | PASS |
+| 2 | Static JavaScript loads | HTTP 200 validation.js?, bytes 7121 | PASS |
+| 3 | Unknown page returns 404 view | HTTP 404 index.php?page=doesnotexist | PASS |
+| 4 | Owner login works | HTTP 200 index.php?page=dashboard | PASS |
+| 5 | Dashboard is protected and loads | HTTP 200 index.php?page=dashboard | PASS |
+| 6 | Appointment list loads for owner | HTTP 200 index.php?page=appointments | PASS |
+| 7 | Add form loads with four doctors | HTTP 200 index.php?page=appointments&action=add, option tags: 8 | PASS |
+| 8 | Edit form loads saved values | HTTP 200 index.php?page=appointments&action=edit&id=1 | PASS |
+| 9 | Delete confirmation loads saved values | HTTP 200 index.php?page=appointments&action=delete&id=1 | PASS |
+| 10 | Edit missing id shows error | HTTP 200 index.php?page=appointments | PASS |
+| 11 | Delete missing id shows error | HTTP 200 index.php?page=appointments | PASS |
+| 12 | Create normal appointment | HTTP 200 index.php?page=appointments | PASS |
+| 13 | Stored XSS is escaped on output | escaped: yes, raw script: no | PASS |
+| 14 | SQL injection in reason is stored as text and table survives | table exists: yes, literal text shown: yes | PASS |
+| 15 | Past date is rejected | HTTP 200 index.php?page=appointments&action=add | PASS |
+| 16 | Invalid status is rejected | HTTP 200 index.php?page=appointments&action=add | PASS |
+| 17 | Fake doctor id is rejected | HTTP 200 index.php?page=appointments&action=add | PASS |
+| 18 | Old form values are cleared after leaving the form | value="Stale Check" present: no | PASS |
+| 19 | Second user login works | HTTP 200 index.php?page=dashboard | PASS |
+| 20 | Second user cannot open owner edit form | HTTP 200 index.php?page=appointments | PASS |
+| 21 | Second user cannot change owner appointment | reason before: "Annual checkup", after: "Annual checkup" | PASS |
+| 22 | Update missing appointment shows error, not success | HTTP 200 index.php?page=appointments, says updated: no | PASS |
+| 23 | Second user cannot delete owner appointment | row still exists: yes | PASS |
+| 24 | Delete missing appointment shows error, not success | HTTP 200 index.php?page=appointments, says deleted: no | PASS |
+| 25 | GET request cannot delete an appointment | row still exists: yes | PASS |
+| 26 | Duplicate email registration is rejected | HTTP 200 index.php?page=register | PASS |
+| 27 | Short password registration is rejected | HTTP 200 index.php?page=register | PASS |
+| 28 | Logout destroys the session | HTTP 200 index.php?page=login then HTTP 200 index.php?page=login | PASS |
+
+A first run before the fixes gave 25 PASS and 3 FAIL. That output is kept in `audit_report_first_run.md`. Three bugs were found and fixed: stale form values stayed in the session, and update or delete on a missing or foreign appointment showed a success message. `Doctor::all()` was also changed from `query()` to a prepared statement.
