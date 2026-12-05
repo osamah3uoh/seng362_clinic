@@ -27,7 +27,7 @@ seng362_clinic/
               edit.php, delete.php
   controllers/ AuthController.php, AppointmentController.php, PageController.php
   public/     index.php (router), css/style.css, js/validation.js
-  tests/      run_tests.php
+  tests/      run_tests.php, audit.php, edge_cases.php
   docs/       plan, wireframes, test reports, lighthouse, teamwork files, demo
   database.sql
   README.md
