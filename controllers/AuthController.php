@@ -25,6 +25,8 @@ class AuthController
 
         if ($email === "") {
             $errors[] = "Email is required.";
+        } elseif (tooLong($email, 150)) {
+            $errors[] = "Email is too long (max 150 characters).";
         } elseif (!validEmail($email)) {
             $errors[] = "Enter a valid email.";
         }
@@ -60,9 +62,13 @@ class AuthController
 
         if ($name === "") {
             $errors[] = "Name is required.";
+        } elseif (tooLong($name, 100)) {
+            $errors[] = "Name is too long (max 100 characters).";
         }
         if ($email === "") {
             $errors[] = "Email is required.";
+        } elseif (tooLong($email, 150)) {
+            $errors[] = "Email is too long (max 150 characters).";
         } elseif (!validEmail($email)) {
             $errors[] = "Enter a valid email.";
         }

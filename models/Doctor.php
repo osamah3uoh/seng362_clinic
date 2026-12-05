@@ -4,11 +4,14 @@ class Doctor
     public static function all()
     {
         global $conn;
-        $result = $conn->query("SELECT id, name, specialty FROM doctors ORDER BY name");
+        $stmt = $conn->prepare("SELECT id, name, specialty FROM doctors ORDER BY name");
+        $stmt->execute();
+        $result = $stmt->get_result();
         $doctors = array();
         while ($row = $result->fetch_assoc()) {
             $doctors[] = $row;
         }
+        $stmt->close();
         return $doctors;
     }
 

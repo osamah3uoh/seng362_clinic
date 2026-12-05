@@ -3,12 +3,12 @@
   <form id="registerForm" method="post" action="index.php?page=register" novalidate>
     <div class="field">
       <label for="name">Full name</label>
-      <input type="text" id="name" name="name" value="<?php echo e(getOld('name')); ?>" required>
+      <input type="text" id="name" name="name" value="<?php echo e(getOld('name')); ?>" maxlength="100" required>
       <span class="field-error" data-for="name"></span>
     </div>
     <div class="field">
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" value="<?php echo e(getOld('email')); ?>" required>
+      <input type="email" id="email" name="email" value="<?php echo e(getOld('email')); ?>" maxlength="150" required>
       <span class="field-error" data-for="email"></span>
     </div>
     <div class="field">
@@ -25,3 +25,4 @@
   </form>
   <p class="muted">Already have an account? <a href="index.php?page=login">Log in here</a>.</p>
 </section>
+<?php clearOld(); ?>

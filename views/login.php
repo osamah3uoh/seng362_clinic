@@ -3,7 +3,7 @@
   <form id="loginForm" method="post" action="index.php?page=login" novalidate>
     <div class="field">
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" value="<?php echo e(getOld('email')); ?>" required>
+      <input type="email" id="email" name="email" value="<?php echo e(getOld('email')); ?>" maxlength="150" required>
       <span class="field-error" data-for="email"></span>
     </div>
     <div class="field">
@@ -16,3 +16,4 @@
   <p class="muted">No account? <a href="index.php?page=register">Register here</a>.</p>
   <p class="muted">Test account: test@clinic.test / test123</p>
 </section>
+<?php clearOld(); ?>

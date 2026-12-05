@@ -89,3 +89,28 @@ function validEmail($email)
 {
     return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
 }
+
+function tooLong($value, $max)
+{
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($value, 'UTF-8') > $max;
+    }
+    return strlen($value) > $max;
+}
+
+function validDate($value)
+{
+    $date = DateTime::createFromFormat('Y-m-d', $value);
+    return $date && $date->format('Y-m-d') === $value;
+}
+
+function validTime($value)
+{
+    foreach (array('H:i', 'H:i:s') as $format) {
+        $time = DateTime::createFromFormat($format, $value);
+        if ($time && $time->format($format) === $value) {
+            return true;
+        }
+    }
+    return false;
+}
