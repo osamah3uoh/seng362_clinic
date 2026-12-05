@@ -70,6 +70,9 @@ const sections = [
     { title: '2. Wireframes', cls: '', file: 'docs/wireframes.md' },
     { title: '3. Test Report', cls: '', file: 'docs/test_report.md' },
     { title: '3b. First Test Run (real output)', cls: '', file: 'docs/test_report_first_run.md' },
+    { title: '3c. Extended Audit Report', cls: '', file: 'docs/audit_report.md' },
+    { title: '3d. Extended Audit - First Run (real output)', cls: '', file: 'docs/audit_report_first_run.md' },
+    { title: '3e. Edge Case Report', cls: '', file: 'docs/edge_cases_report.md' },
     { title: '4. Lighthouse Results', cls: '', file: 'docs/lighthouse.md' }
 ];
 
@@ -102,7 +105,7 @@ th { background: #e8edf3; }
 .section { page-break-after: always; }
 .section:last-child { page-break-after: auto; }
 .section-title { border-bottom: 2px solid #2563a6; padding-bottom: 4px; }
-.plan { font-size: 8px; line-height: 1.15; }
+.plan { font-size: 9px; line-height: 1.15; }
 .plan h1 { font-size: 14px; margin: 4px 0; }
 .plan h2 { font-size: 10px; margin: 6px 0 2px; }
 .plan p { margin: 1px 0; }
