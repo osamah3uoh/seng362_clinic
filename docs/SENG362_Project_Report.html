@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SENG362_Project_Report</title>
+<style>
+@page { size: A4; margin: 14mm; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.35; color: #222; }
+h1 { font-size: 18px; margin: 10px 0 6px; }
+h2 { font-size: 13px; margin: 10px 0 4px; color: #1f2d3d; }
+h3 { font-size: 11px; margin: 8px 0 3px; }
+p { margin: 2px 0; }
+ul { margin: 4px 0; padding-left: 18px; }
+li { margin: 1px 0; }
+.gap { height: 4px; }
+pre { font-family: Consolas, monospace; font-size: 9px; white-space: pre-wrap; background: #f2f4f7; border: 1px solid #dde3ea; padding: 6px; margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 9px; margin: 5px 0; }
+th, td { border: 1px solid #999; padding: 3px; text-align: left; vertical-align: top; }
+th { background: #e8edf3; }
+.cover { text-align: center; margin-top: 90px; page-break-after: always; }
+.cover h1 { font-size: 30px; }
+.cover p { font-size: 14px; margin: 10px 0; }
+.section { page-break-after: always; }
+.section:last-child { page-break-after: auto; }
+.section-title { border-bottom: 2px solid #2563a6; padding-bottom: 4px; }
+.plan { font-size: 8px; line-height: 1.15; }
+.plan h1 { font-size: 14px; margin: 4px 0; }
+.plan h2 { font-size: 10px; margin: 6px 0 2px; }
+.plan p { margin: 1px 0; }
+.plan li { margin: 0; }
+.plan .gap { height: 2px; }
+.plan table { font-size: 7.5px; margin: 3px 0; }
+.plan th, .plan td { padding: 2px; }
+.plan pre { font-size: 7px; line-height: 1.15; margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="cover">
+<h1>SENG 362 Project Report</h1>
+<p>Clinic Appointment Booking</p>
+<p>Web-Based Applications - 2.5 marks</p>
+<p>Student: [YOUR NAME]</p>
+<p>Date: 2026-12-05</p>
+</div>
+<section class="section plan"><h1 class="section-title">1. Project Plan</h1><h1>One-Page Project Plan</h1>
+<div class="gap"></div>
+<p>Project: Clinic appointment booking (SENG 362, 2.5 marks). Student: [YOUR NAME]. Work done alone.</p>
+<div class="gap"></div>
+<h2>Requirements</h2>
+<div class="gap"></div>
+<p>Functional:</p>
+<ul>
+<li>Register a new account with name, email and password.</li>
+<li>Log in and log out using a PHP session.</li>
+<li>Protect the dashboard and all appointment pages from guests.</li>
+<li>List appointments of the logged-in user.</li>
+<li>Create, edit and delete an appointment.</li>
+<li>Choose a doctor from a second table (doctors).</li>
+<li>Show validation errors on every form in JavaScript and again on the server.</li>
+<li>Store passwords as hashes, not plain text.</li>
+</ul>
+<div class="gap"></div>
+<p>Non-functional:</p>
+<ul>
+<li>Runs on XAMPP with PHP 8 and MySQL; default settings localhost / root / empty password.</li>
+<li>MVC folders: config, models, views, controllers, public.</li>
+<li>Plain PHP, plain JavaScript and simple CSS. No framework and no Composer.</li>
+<li>Prepared statements for every database query.</li>
+<li>Responsive layout with flexbox and one media query.</li>
+<li>README with setup steps and a database.sql script.</li>
+</ul>
+<div class="gap"></div>
+<h2>Architecture</h2>
+<div class="gap"></div>
+<pre>
+[ Browser: HTML + CSS + JavaScript validation ]
+                    |
+              public/index.php  (router)
+                    |
+        +-----------+-----------+
+        |                       |
+  controllers/              config/app.php
+  AuthController            (session, helpers)
+  AppointmentController
+  PageController
+        |                       |
+     views/                models/
+  header, footer,         User, Doctor,
+  login, register,        Appointment
+  dashboard, list,
+  add, edit, delete
+                    |
+              config/db.php
+                    |
+                 MySQL
+          users / doctors / appointments
+</pre>
+<div class="gap"></div>
+<p>Justification: the browser only talks to `index.php`. The router picks a controller. The controller reads POST data, checks it and calls a model. The model runs one prepared SQL statement and returns rows. The controller then includes a view. Views only show data and never query the database. This keeps the code small and easy to follow.</p>
+<div class="gap"></div>
+<h2>Task split (one student)</h2>
+<div class="gap"></div>
+<table>
+<tr><th>Area</th><th>Owner</th><th>Output</th></tr>
+<tr><td>Requirements and plan</td><td>Me</td><td>This plan</td></tr>
+<tr><td>Database and config</td><td>Me</td><td>database.sql, config/db.php</td></tr>
+<tr><td>Auth</td><td>Me</td><td>login, register, logout, sessions</td></tr>
+<tr><td>CRUD</td><td>Me</td><td>appointment controller, models, forms</td></tr>
+<tr><td>Design</td><td>Me</td><td>CSS, responsive layout, wireframe descriptions</td></tr>
+<tr><td>Testing</td><td>Me</td><td>17 real cURL test cases, Lighthouse runs</td></tr>
+<tr><td>Documentation</td><td>Me</td><td>README, report PDF, demo script</td></tr>
+</table>
+<div class="gap"></div>
+<h2>Weekly schedule up to week 10</h2>
+<div class="gap"></div>
+<table>
+<tr><th>Week</th><th>Work</th></tr>
+<tr><td>1</td><td>Choose topic, write requirements, draw MVC diagram</td></tr>
+<tr><td>2</td><td>Install XAMPP, create database.sql and config files</td></tr>
+<tr><td>3</td><td>Build User model, login, register and sessions</td></tr>
+<tr><td>4</td><td>Build Doctor and Appointment models, list page</td></tr>
+<tr><td>5</td><td>Add create, edit and delete with prepared statements</td></tr>
+<tr><td>6</td><td>Add JavaScript and server validation, responsive CSS</td></tr>
+<tr><td>7</td><td>Write wireframe descriptions and README</td></tr>
+<tr><td>8</td><td>Write and run the test cases, fix failures</td></tr>
+<tr><td>9</td><td>Run Lighthouse before and after improvements</td></tr>
+<tr><td>10</td><td>Build the report PDF, prepare the 10-minute demo</td></tr>
+</table>
+<div class="gap"></div></section>
+<section class="section "><h1 class="section-title">2. Wireframes</h1><h1>Wireframe Descriptions</h1>
+<div class="gap"></div>
+<p>Use these sketches in Figma. Each screen uses a 1440 x 900 desktop frame and a 390 x 844 mobile frame. Font: Arial 16 px body, 28 px H1. Colors: dark header #1F2D3D, white text, blue button #2563A6, light page #F5F7FA, card white with border #DDE3EA. Put the header and footer on every screen.</p>
+<div class="gap"></div>
+<h2>1. Login</h2>
+<div class="gap"></div>
+<pre>
++--------------------------------------------------+
+| Clinic Booking      Home  Login  Register        |
++--------------------------------------------------+
+|                                                  |
+|   +------------------------------------------+   |
+|   | Login                                    |   |
+|   | Email  [____________________]            |   |
+|   | Password [__________________]            |   |
+|   | [ Log in ]                               |   |
+|   | No account? Register here.               |   |
+|   | Test account: test@clinic.test / test123 |   |
+|   +------------------------------------------+   |
+|                                                  |
++--------------------------------------------------+
+</pre>
+<div class="gap"></div>
+<p>Card is 640 px wide, centered. Error text appears in red under each field.</p>
+<div class="gap"></div>
+<h2>2. Register</h2>
+<div class="gap"></div>
+<pre>
++--------------------------------------------------+
+| Clinic Booking      Home  Login  Register        |
++--------------------------------------------------+
+|                                                  |
+|   +------------------------------------------+   |
+|   | Create Account                           |   |
+|   | Full name [________________]             |   |
+|   | Email     [________________]             |   |
+|   | Password  [________________]             |   |
+|   | Confirm   [________________]             |   |
+|   | [ Register ]                             |   |
+|   | Already have an account? Log in here.    |   |
+|   +------------------------------------------+   |
+|                                                  |
++--------------------------------------------------+
+</pre>
+<div class="gap"></div>
+<p>Same card and spacing as login. Password helper text says "at least 6 characters".</p>
+<div class="gap"></div>
+<h2>3. Dashboard</h2>
+<div class="gap"></div>
+<pre>
++--------------------------------------------------+
+| Clinic Booking  Home Dashboard Appointments Add  |
++--------------------------------------------------+
+| Welcome, Test User                               |
+| You have 2 appointment(s) booked.                |
+| [ View Appointments ] [ Add Appointment ]        |
++--------------------------------------------------+
+</pre>
+<div class="gap"></div>
+<p>Left-aligned content inside the 980 px wrap. Buttons sit in one row and wrap on mobile.</p>
+<div class="gap"></div>
+<h2>4. Appointment list</h2>
+<div class="gap"></div>
+<pre>
++--------------------------------------------------+
+| Clinic Booking  Home Dashboard Appointments Add  |
++--------------------------------------------------+
+| My Appointments              [ Add Appointment ] |
+| +----------------------------------------------+ |
+| | Doctor | Date | Time | Reason | Status |Act|  |
+| | Dr...  | .... | .... | ...... | conf.. |E D|  |
+| | Dr...  | .... | .... | ...... | pend.. |E D|  |
+| +----------------------------------------------+ |
++--------------------------------------------------+
+</pre>
+<div class="gap"></div>
+<p>Table on a white card with light grey header. On mobile the table scrolls sideways. Actions are text links "Edit" and "Delete".</p>
+<div class="gap"></div>
+<h2>5. Add form</h2>
+<div class="gap"></div>
+<pre>
++--------------------------------------------------+
+| Clinic Booking  Home Dashboard Appointments Add  |
++--------------------------------------------------+
+| +------------------------------------------+     |
+| | New Appointment                          |     |
+| | Patient name [_______________]           |     |
+| | Patient email [______________]           |     |
+| | Doctor [ Choose a doctor  v ]            |     |
+| | Date [yyyy-mm-dd]  Time [hh:mm]          |     |
+| | Reason for visit                         |     |
+| | [_________________________]              |     |
+| | Status [ Pending v ]                     |     |
+| | [ Save Appointment ] [ Cancel ]          |     |
+| +------------------------------------------+     |
++--------------------------------------------------+
+</pre>
+<div class="gap"></div>
+<p>Date and time sit side by side in a flex row. The doctor list comes from the doctors table.</p>
+<div class="gap"></div>
+<h2>6. Edit form</h2>
+<div class="gap"></div>
+<p>Same layout as the add form. H1 is "Edit Appointment". The date, time, reason and status fields are filled with the saved values. The button says "Update Appointment". A hidden id field is not drawn in Figma.</p>
+<div class="gap"></div>
+<h2>7. Delete confirmation</h2>
+<div class="gap"></div>
+<pre>
++--------------------------------------------------+
+| Clinic Booking  Home Dashboard Appointments Add  |
++--------------------------------------------------+
+|   +------------------------------------------+   |
+|   | Delete Appointment                       |   |
+|   | Are you sure you want to delete this?    |   |
+|   | Dr. Ahmed Khan - 2026-12-20 at 09:30     |   |
+|   | Annual checkup                           |   |
+|   | [ Yes, delete ] [ Cancel ]               |   |
+|   +------------------------------------------+   |
++--------------------------------------------------+
+</pre>
+<div class="gap"></div>
+<p>The delete button is red (#B3261E). The cancel button returns to the list.</p>
+<div class="gap"></div></section>
+<section class="section "><h1 class="section-title">3. Test Report</h1><h1>Test Report</h1>
+<div class="gap"></div>
+<p>Date: 2026-12-05 05:44:01</p>
+<div class="gap"></div>
+<p>Method: PHP cURL requests against `http://127.0.0.1:8000/index.php`. Each test ran against the real PHP server and real MySQL database. The database was reset before the run.</p>
+<div class="gap"></div>
+<p>Total cases: 17. Passed: 17. Failed: 0.</p>
+<div class="gap"></div>
+<table>
+<tr><th>#</th><th>Test case</th><th>Actual result</th><th>Result</th></tr>
+<tr><td>1</td><td>01 Home page loads</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php; contains "Clinic Appointment Booking": yes</td><td>PASS</td></tr>
+<tr><td>2</td><td>02 Login page loads</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "test@clinic.test / test123": yes</td><td>PASS</td></tr>
+<tr><td>3</td><td>03 Login fails with wrong password</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "Invalid email or password.": yes</td><td>PASS</td></tr>
+<tr><td>4</td><td>04 Empty login form is rejected</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "Email is required.": yes</td><td>PASS</td></tr>
+<tr><td>5</td><td>05 SQL injection login attempt is rejected</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "Enter a valid email.": yes; dashboard shown: no</td><td>PASS</td></tr>
+<tr><td>6</td><td>06 Login succeeds with test account</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=dashboard; contains "Welcome, Test User": yes</td><td>PASS</td></tr>
+<tr><td>7</td><td>07 Protected page redirects guest to login</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "My Appointments": no</td><td>PASS</td></tr>
+<tr><td>8</td><td>08 Registration rejects invalid email</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=register; contains "Enter a valid email.": yes</td><td>PASS</td></tr>
+<tr><td>9</td><td>09 Registration rejects password mismatch</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=register; contains "Passwords do not match.": yes</td><td>PASS</td></tr>
+<tr><td>10</td><td>10 Registration succeeds</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "Account created.": yes</td><td>PASS</td></tr>
+<tr><td>11</td><td>11 Read appointment list</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments; contains "Annual checkup": yes</td><td>PASS</td></tr>
+<tr><td>12</td><td>12 Create appointment</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments; contains "Automated test visit": yes</td><td>PASS</td></tr>
+<tr><td>13</td><td>13 Update appointment</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments; contains "Updated test visit": yes</td><td>PASS</td></tr>
+<tr><td>14</td><td>14 Delete appointment</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments; contains "Updated test visit": no</td><td>PASS</td></tr>
+<tr><td>15</td><td>15 Empty appointment form is rejected</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments&amp;action=add; contains "Patient name is required.": yes</td><td>PASS</td></tr>
+<tr><td>16</td><td>16 Fake doctor id is rejected</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments&amp;action=add; contains "Choose a valid doctor.": yes</td><td>PASS</td></tr>
+<tr><td>17</td><td>17 Logout ends the session</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "My Appointments": no</td><td>PASS</td></tr>
+</table>
+<div class="gap"></div>
+<p>A first run on 2026-12-05 05:43:24 gave 15 PASS and 2 FAIL. That real output is kept in `test_report_first_run.md`. Test 5 expected the wrong error message, and test 11 lost the sample rows because the reset step deleted all appointments. The test script was corrected and the sample rows were restored. No application code was changed for those two failures.</p>
+<div class="gap"></div>
+<p>All results above were produced by `tests/run_tests.php`. No result was written by hand.</p>
+<div class="gap"></div></section>
+<section class="section "><h1 class="section-title">3b. First Test Run (real output)</h1><h1>Test Report - First Run (2026-12-05 05:43:24)</h1>
+<div class="gap"></div>
+<p>This is the real output of the first execution of `tests/run_tests.php`.</p>
+<p>It is kept to show the two failures and what was changed afterwards.</p>
+<div class="gap"></div>
+<p>Method: PHP cURL requests against `http://127.0.0.1:8000/index.php` with a real PHP server and a real MySQL database.</p>
+<div class="gap"></div>
+<p>Total cases: 17. Passed: 15. Failed: 2.</p>
+<div class="gap"></div>
+<table>
+<tr><th>#</th><th>Test case</th><th>Actual result</th><th>Result</th></tr>
+<tr><td>1</td><td>01 Home page loads</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php; contains "Clinic Appointment Booking": yes</td><td>PASS</td></tr>
+<tr><td>2</td><td>02 Login page loads</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "test@clinic.test / test123": yes</td><td>PASS</td></tr>
+<tr><td>3</td><td>03 Login fails with wrong password</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "Invalid email or password.": yes</td><td>PASS</td></tr>
+<tr><td>4</td><td>04 Empty login form is rejected</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "Email is required.": yes</td><td>PASS</td></tr>
+<tr><td>5</td><td>05 SQL injection login attempt is rejected</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "Invalid email or password.": no</td><td>FAIL</td></tr>
+<tr><td>6</td><td>06 Login succeeds with test account</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=dashboard; contains "Welcome, Test User": yes</td><td>PASS</td></tr>
+<tr><td>7</td><td>07 Protected page redirects guest to login</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "My Appointments": no</td><td>PASS</td></tr>
+<tr><td>8</td><td>08 Registration rejects invalid email</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=register; contains "Enter a valid email.": yes</td><td>PASS</td></tr>
+<tr><td>9</td><td>09 Registration rejects password mismatch</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=register; contains "Passwords do not match.": yes</td><td>PASS</td></tr>
+<tr><td>10</td><td>10 Registration succeeds</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "Account created.": yes</td><td>PASS</td></tr>
+<tr><td>11</td><td>11 Read appointment list</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments; contains "Annual checkup": no</td><td>FAIL</td></tr>
+<tr><td>12</td><td>12 Create appointment</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments; contains "Automated test visit": yes</td><td>PASS</td></tr>
+<tr><td>13</td><td>13 Update appointment</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments; contains "Updated test visit": yes</td><td>PASS</td></tr>
+<tr><td>14</td><td>14 Delete appointment</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments; contains "Updated test visit": no</td><td>PASS</td></tr>
+<tr><td>15</td><td>15 Empty appointment form is rejected</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments&amp;action=add; contains "Patient name is required.": yes</td><td>PASS</td></tr>
+<tr><td>16</td><td>16 Fake doctor id is rejected</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=appointments&amp;action=add; contains "Choose a valid doctor.": yes</td><td>PASS</td></tr>
+<tr><td>17</td><td>17 Logout ends the session</td><td>HTTP 200; final URL: http://127.0.0.1:8000/index.php?page=login; contains "My Appointments": no</td><td>PASS</td></tr>
+</table>
+<div class="gap"></div>
+<h2>What caused the two failures</h2>
+<div class="gap"></div>
+<ul>
+<li>Test 5: the injection string is not a valid email, so the server returned "Enter a valid email." instead of "Invalid email or password.". The attack was still rejected, but the test expected the wrong message. The test expectation was corrected, not the application code.</li>
+<li>Test 11: the reset step deleted every appointment, including the two sample appointments loaded from `database.sql`. The reset step was changed to delete only rows created by the test run, and the two sample rows were restored.</li>
+</ul>
+<div class="gap"></div>
+<p>Both runs are shown. The final report is in `test_report.md`.</p>
+<div class="gap"></div></section>
+<section class="section "><h1 class="section-title">4. Lighthouse Results</h1><h1>Lighthouse Results</h1>
+<div class="gap"></div>
+<p>These numbers came from a real run of the Lighthouse CLI with headless Chrome on the local PHP server.</p>
+<div class="gap"></div>
+<p>Command used for both runs:</p>
+<div class="gap"></div>
+<pre>
+lighthouse http://127.0.0.1:8000/index.php --output=json --output-path=before-home.json --chrome-flags="--headless=new --no-sandbox --disable-gpu" --only-categories=performance,accessibility,best-practices,seo
+</pre>
+<div class="gap"></div>
+<p>The `CHROME_PATH` environment variable pointed to `C:\Program Files\Google\Chrome\Application\chrome.exe`.</p>
+<div class="gap"></div>
+<h2>Scores</h2>
+<div class="gap"></div>
+<table>
+<tr><th>Category</th><th>Before</th><th>After</th></tr>
+<tr><td>Performance</td><td>100</td><td>100</td></tr>
+<tr><td>Accessibility</td><td>94</td><td>100</td></tr>
+<tr><td>Best Practices</td><td>96</td><td>100</td></tr>
+<tr><td>SEO</td><td>90</td><td>100</td></tr>
+</table>
+<div class="gap"></div>
+<p>Before run: `docs/lighthouse/before-home.json`. After run: `docs/lighthouse/after-home.json`.</p>
+<div class="gap"></div>
+<h2>What failed in the before run</h2>
+<div class="gap"></div>
+<ul>
+<li>`color-contrast`: the secondary button text used `#777777` on white, ratio 4.47, below 4.5.</li>
+<li>`meta-description`: the page had no meta description.</li>
+<li>`errors-in-console`: the browser asked for `/favicon.ico` and got a 404.</li>
+</ul>
+<div class="gap"></div>
+<h2>The changes made</h2>
+<div class="gap"></div>
+<p>1. Added `&lt;meta name="description" ...&gt;` to `views/header.php`. This fixed the SEO finding.</p>
+<p>2. Changed the secondary button text to `#595959` and the muted text and small text to `#5f6368` in `public/css/style.css`. This fixed the contrast finding.</p>
+<p>3. Added `&lt;link rel="icon" href="data:,"&gt;` to `views/header.php`. This removed the favicon 404 console error.</p>
+<div class="gap"></div>
+<p>After these changes, all four categories reached 100. Performance was already 100 before the changes, so it did not move.</p>
+<div class="gap"></div>
+<h2>How to run Lighthouse yourself in Chrome</h2>
+<div class="gap"></div>
+<p>1. Start the app with XAMPP or with `php -S 127.0.0.1:8000 -t public` from the project folder.</p>
+<p>2. Open Chrome and go to `http://127.0.0.1:8000/index.php`.</p>
+<p>3. Press `Ctrl+Shift+I` to open DevTools.</p>
+<p>4. Click the `Lighthouse` tab. If it is not visible, click the `&gt;&gt;` icon and choose it.</p>
+<p>5. Select Performance, Accessibility, Best Practices and SEO.</p>
+<p>6. Choose Mobile or Desktop and click `Analyze page load`.</p>
+<p>7. Chrome writes a report and shows the four scores. You can save it as JSON or PDF.</p>
+<div class="gap"></div></section>
+</body>
+</html>
