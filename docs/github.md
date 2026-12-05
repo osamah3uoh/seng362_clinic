@@ -24,6 +24,8 @@ git push origin feature/auth
 git push origin feature/crud
 git push origin feature/tests
 git push origin feature/docs
+git push origin feature/evaluation
+git push origin feature/qa
 ```
 
 4. Open a pull request on GitHub for the branch you want to show. In the GitHub web page of your repository, click `Pull requests`, then `New pull request`. Set `base: main` and `compare: feature/crud`, then click `Create pull request`. Add a short description such as `Add appointment CRUD with prepared statements`. Repeat for the other feature branches.
