@@ -1,6 +1,6 @@
 # Contribution Table
 
-Student: [YOUR NAME]. The project was completed by one person. Every area below was done by me. No teammate names or percentages are listed because there were no teammates.
+Student: Osamah Abdulaziz Al-Anzi (s202102130). The project was completed by one person. Every area below was done by me. No teammate names or percentages are listed because there were no teammates.
 
 | Area | Who did it | What was done |
 | --- | --- | --- |
