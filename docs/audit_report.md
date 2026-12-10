@@ -1,6 +1,6 @@
 # Extended Audit Report
 
-Date: 2026-12-05 06:02:36
+Date: 2026-12-10 13:29:04
 
 Method: real HTTP requests with PHP cURL against `http://127.0.0.1:8000/index.php` and the real MySQL database. This audit checks edge cases, access control, XSS, SQL injection, static files and error messages.
 
