@@ -58,7 +58,7 @@ Justification: the browser only talks to `index.php`. The router picks a control
 | Database and config | Me | database.sql, config/db.php |
 | Auth | Me | login, register, logout, sessions |
 | CRUD | Me | appointment controller, models, forms |
-| Design | Me | CSS, responsive layout, wireframe descriptions |
+| Design | Me | CSS, responsive layout, wireframes (SVG and PNG) |
 | Testing | Me | 17 real cURL test cases, Lighthouse runs |
 | Documentation | Me | README, report PDF, demo script |
 
@@ -72,7 +72,7 @@ Justification: the browser only talks to `index.php`. The router picks a control
 | 4 | Build Doctor and Appointment models, list page |
 | 5 | Add create, edit and delete with prepared statements |
 | 6 | Add JavaScript and server validation, responsive CSS |
-| 7 | Write wireframe descriptions and README |
+| 7 | Create the wireframes and README |
 | 8 | Write and run the test cases, fix failures |
 | 9 | Run Lighthouse before and after improvements |
 | 10 | Build the report PDF, prepare the 10-minute demo |

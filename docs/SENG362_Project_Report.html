@@ -32,6 +32,10 @@ th { background: #e8edf3; }
 .plan table { font-size: 7.5px; margin: 3px 0; }
 .plan th, .plan td { padding: 2px; }
 .plan pre { font-size: 7px; line-height: 1.15; margin: 3px 0; }
+figure { margin: 4px 0 8px; page-break-inside: avoid; text-align: center; }
+figure img { display: block; width: 88%; margin: 0 auto; border: 1px solid #cfd6df; border-radius: 3px; }
+figcaption { font-size: 9px; color: #555; margin-top: 2px; }
+.wire-block { break-inside: avoid; page-break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -109,7 +113,7 @@ th { background: #e8edf3; }
 <tr><td>Database and config</td><td>Me</td><td>database.sql, config/db.php</td></tr>
 <tr><td>Auth</td><td>Me</td><td>login, register, logout, sessions</td></tr>
 <tr><td>CRUD</td><td>Me</td><td>appointment controller, models, forms</td></tr>
-<tr><td>Design</td><td>Me</td><td>CSS, responsive layout, wireframe descriptions</td></tr>
+<tr><td>Design</td><td>Me</td><td>CSS, responsive layout, wireframes (SVG and PNG)</td></tr>
 <tr><td>Testing</td><td>Me</td><td>17 real cURL test cases, Lighthouse runs</td></tr>
 <tr><td>Documentation</td><td>Me</td><td>README, report PDF, demo script</td></tr>
 </table>
@@ -124,133 +128,63 @@ th { background: #e8edf3; }
 <tr><td>4</td><td>Build Doctor and Appointment models, list page</td></tr>
 <tr><td>5</td><td>Add create, edit and delete with prepared statements</td></tr>
 <tr><td>6</td><td>Add JavaScript and server validation, responsive CSS</td></tr>
-<tr><td>7</td><td>Write wireframe descriptions and README</td></tr>
+<tr><td>7</td><td>Create the wireframes and README</td></tr>
 <tr><td>8</td><td>Write and run the test cases, fix failures</td></tr>
 <tr><td>9</td><td>Run Lighthouse before and after improvements</td></tr>
 <tr><td>10</td><td>Build the report PDF, prepare the 10-minute demo</td></tr>
 </table>
 <div class="gap"></div></section>
-<section class="section "><h1 class="section-title">2. Wireframes</h1><h1>Wireframe Descriptions</h1>
+<section class="section "><h1 class="section-title">2. Wireframes</h1><p>The interface was designed as 1440 x 900 desktop frames and 390 x 844 mobile frames. The editable SVG sources are in docs/wireframes/svg/ and the PNG exports are in docs/wireframes/png/. The SVG files can be imported into Figma, and figma-board.svg places all nine frames on one board.</p>
 <div class="gap"></div>
-<p>Use these sketches in Figma. Each screen uses a 1440 x 900 desktop frame and a 390 x 844 mobile frame. Font: Arial 16 px body, 28 px H1. Colors: dark header #1F2D3D, white text, blue button #2563A6, light page #F5F7FA, card white with border #DDE3EA. Put the header and footer on every screen.</p>
+<p>Design system: Arial 16 px body and 28 px H1 on desktop. Colors: dark header #1F2D3D, white text, blue button #2563A6, light page #F5F7FA, white cards with border #DDE3EA, error text #B3261E. The header and footer appear on every screen.</p>
 <div class="gap"></div>
-<h2>1. Login</h2>
+<div class="wire-block"><h2>1. Login</h2>
 <div class="gap"></div>
-<pre>
-+--------------------------------------------------+
-| Clinic Booking      Home  Login  Register        |
-+--------------------------------------------------+
-|                                                  |
-|   +------------------------------------------+   |
-|   | Login                                    |   |
-|   | Email  [____________________]            |   |
-|   | Password [__________________]            |   |
-|   | [ Log in ]                               |   |
-|   | No account? Register here.               |   |
-|   | Test account: test@clinic.test / test123 |   |
-|   +------------------------------------------+   |
-|                                                  |
-+--------------------------------------------------+
-</pre>
+<figure><img src="wireframes/png/01-login.png" alt="Login screen"><figcaption>Login screen</figcaption></figure>
 <div class="gap"></div>
-<p>Card is 640 px wide, centered. Error text appears in red under each field.</p>
+<p>The card is 640 px wide and centered. The form has email and password fields, a login button and a link to the register page. Client and server validation show an error under the field.</p></div>
 <div class="gap"></div>
-<h2>2. Register</h2>
+<div class="wire-block"><h2>2. Register</h2>
 <div class="gap"></div>
-<pre>
-+--------------------------------------------------+
-| Clinic Booking      Home  Login  Register        |
-+--------------------------------------------------+
-|                                                  |
-|   +------------------------------------------+   |
-|   | Create Account                           |   |
-|   | Full name [________________]             |   |
-|   | Email     [________________]             |   |
-|   | Password  [________________]             |   |
-|   | Confirm   [________________]             |   |
-|   | [ Register ]                             |   |
-|   | Already have an account? Log in here.    |   |
-|   +------------------------------------------+   |
-|                                                  |
-+--------------------------------------------------+
-</pre>
+<figure><img src="wireframes/png/02-register.png" alt="Register screen"><figcaption>Register screen</figcaption></figure>
 <div class="gap"></div>
-<p>Same card and spacing as login. Password helper text says "at least 6 characters".</p>
+<p>The register card uses the same width and spacing as login. It contains full name, email, password and confirm password. The password helper says at least 6 characters.</p></div>
 <div class="gap"></div>
-<h2>3. Dashboard</h2>
+<div class="wire-block"><h2>3. Dashboard</h2>
 <div class="gap"></div>
-<pre>
-+--------------------------------------------------+
-| Clinic Booking  Home Dashboard Appointments Add  |
-+--------------------------------------------------+
-| Welcome, Test User                               |
-| You have 2 appointment(s) booked.                |
-| [ View Appointments ] [ Add Appointment ]        |
-+--------------------------------------------------+
-</pre>
+<figure><img src="wireframes/png/03-dashboard.png" alt="Dashboard screen"><figcaption>Dashboard screen</figcaption></figure>
 <div class="gap"></div>
-<p>Left-aligned content inside the 980 px wrap. Buttons sit in one row and wrap on mobile.</p>
+<p>The dashboard greets the logged-in user, shows the number of booked appointments and gives two actions: view the list or add a new appointment.</p></div>
 <div class="gap"></div>
-<h2>4. Appointment list</h2>
+<div class="wire-block"><h2>4. Appointment list</h2>
 <div class="gap"></div>
-<pre>
-+--------------------------------------------------+
-| Clinic Booking  Home Dashboard Appointments Add  |
-+--------------------------------------------------+
-| My Appointments              [ Add Appointment ] |
-| +----------------------------------------------+ |
-| | Doctor | Date | Time | Reason | Status |Act|  |
-| | Dr...  | .... | .... | ...... | conf.. |E D|  |
-| | Dr...  | .... | .... | ...... | pend.. |E D|  |
-| +----------------------------------------------+ |
-+--------------------------------------------------+
-</pre>
+<figure><img src="wireframes/png/04-appointments.png" alt="Appointment list screen"><figcaption>Appointment list screen</figcaption></figure>
 <div class="gap"></div>
-<p>Table on a white card with light grey header. On mobile the table scrolls sideways. Actions are text links "Edit" and "Delete".</p>
+<p>Appointments appear in a white table with doctor, specialty, date, time, reason, status and actions. The status column uses a green pill for confirmed and an amber pill for pending. Edit and delete are text links.</p></div>
 <div class="gap"></div>
-<h2>5. Add form</h2>
+<div class="wire-block"><h2>5. Add appointment</h2>
 <div class="gap"></div>
-<pre>
-+--------------------------------------------------+
-| Clinic Booking  Home Dashboard Appointments Add  |
-+--------------------------------------------------+
-| +------------------------------------------+     |
-| | New Appointment                          |     |
-| | Patient name [_______________]           |     |
-| | Patient email [______________]           |     |
-| | Doctor [ Choose a doctor  v ]            |     |
-| | Date [yyyy-mm-dd]  Time [hh:mm]          |     |
-| | Reason for visit                         |     |
-| | [_________________________]              |     |
-| | Status [ Pending v ]                     |     |
-| | [ Save Appointment ] [ Cancel ]          |     |
-| +------------------------------------------+     |
-+--------------------------------------------------+
-</pre>
+<figure><img src="wireframes/png/05-add-appointment.png" alt="Add appointment screen"><figcaption>Add appointment screen</figcaption></figure>
 <div class="gap"></div>
-<p>Date and time sit side by side in a flex row. The doctor list comes from the doctors table.</p>
+<p>The add form contains patient name, patient email, doctor, date, time, reason and status. Date and time sit side by side. The doctor list comes from the doctors table.</p></div>
 <div class="gap"></div>
-<h2>6. Edit form</h2>
+<div class="wire-block"><h2>6. Edit appointment</h2>
 <div class="gap"></div>
-<p>Same layout as the add form. H1 is "Edit Appointment". The date, time, reason and status fields are filled with the saved values. The button says "Update Appointment". A hidden id field is not drawn in Figma.</p>
+<figure><img src="wireframes/png/06-edit-appointment.png" alt="Edit appointment screen"><figcaption>Edit appointment screen</figcaption></figure>
 <div class="gap"></div>
-<h2>7. Delete confirmation</h2>
+<p>The edit form uses the same layout as the add form. The fields are filled with the saved values and the button says Update Appointment.</p></div>
 <div class="gap"></div>
-<pre>
-+--------------------------------------------------+
-| Clinic Booking  Home Dashboard Appointments Add  |
-+--------------------------------------------------+
-|   +------------------------------------------+   |
-|   | Delete Appointment                       |   |
-|   | Are you sure you want to delete this?    |   |
-|   | Dr. Ahmed Khan - 2026-12-20 at 09:30     |   |
-|   | Annual checkup                           |   |
-|   | [ Yes, delete ] [ Cancel ]               |   |
-|   +------------------------------------------+   |
-+--------------------------------------------------+
-</pre>
+<div class="wire-block"><h2>7. Delete confirmation</h2>
 <div class="gap"></div>
-<p>The delete button is red (#B3261E). The cancel button returns to the list.</p>
+<figure><img src="wireframes/png/07-delete-appointment.png" alt="Delete confirmation screen"><figcaption>Delete confirmation screen</figcaption></figure>
+<div class="gap"></div>
+<p>The delete page shows the doctor, date, time and reason before the user confirms. The destructive button is red and the cancel button returns to the list.</p></div>
+<div class="gap"></div>
+<div class="wire-block"><h2>8. Mobile frames</h2>
+<div class="gap"></div>
+<figure><img src="wireframes/png/08-responsive.png" alt="Mobile dashboard and appointment list"><figcaption>Mobile dashboard and appointment list</figcaption></figure>
+<div class="gap"></div>
+<p>Below 700 px the header wraps, buttons stack, cards use smaller padding and the appointment table scrolls sideways. The two mobile frames show the dashboard and the appointment list at 390 x 844.</p></div>
 <div class="gap"></div></section>
 <section class="section "><h1 class="section-title">3. Test Report</h1><h1>Test Report</h1>
 <div class="gap"></div>

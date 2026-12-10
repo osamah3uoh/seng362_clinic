@@ -32,7 +32,8 @@ seng362_clinic/
   controllers/ AuthController.php, AppointmentController.php, PageController.php
   public/     index.php (router), css/style.css, js/validation.js
   tests/      run_tests.php, audit.php, edge_cases.php
-  docs/       plan, wireframes, test reports, lighthouse, teamwork files, demo
+  docs/       plan, wireframes (SVG, PNG and Figma board), test reports,
+              lighthouse, teamwork files, demo
   database.sql
   README.md
 ```
@@ -92,6 +93,10 @@ php tests/edge_cases.php
 ```
 
 It writes `docs/edge_cases_report.md`.
+
+## Wireframes
+
+The wireframes are in `docs/wireframes/`. PNG previews are in `docs/wireframes/png/`, editable SVG files are in `docs/wireframes/svg/`, and `docs/wireframes/svg/figma-board.svg` is a single board with all nine frames. To use them in Figma, create a new file and drag the SVG files onto the canvas.
 
 ## Lighthouse
 
