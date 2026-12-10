@@ -1,121 +1,51 @@
-# Wireframe Descriptions
+The interface was designed as 1440 x 900 desktop frames and 390 x 844 mobile frames. The editable SVG sources are in docs/wireframes/svg/ and the PNG exports are in docs/wireframes/png/. The SVG files can be imported into Figma, and figma-board.svg places all nine frames on one board.
 
-Use these sketches in Figma. Each screen uses a 1440 x 900 desktop frame and a 390 x 844 mobile frame. Font: Arial 16 px body, 28 px H1. Colors: dark header #1F2D3D, white text, blue button #2563A6, light page #F5F7FA, card white with border #DDE3EA. Put the header and footer on every screen.
+Design system: Arial 16 px body and 28 px H1 on desktop. Colors: dark header #1F2D3D, white text, blue button #2563A6, light page #F5F7FA, white cards with border #DDE3EA, error text #B3261E. The header and footer appear on every screen.
 
 ## 1. Login
 
-```
-+--------------------------------------------------+
-| Clinic Booking      Home  Login  Register        |
-+--------------------------------------------------+
-|                                                  |
-|   +------------------------------------------+   |
-|   | Login                                    |   |
-|   | Email  [____________________]            |   |
-|   | Password [__________________]            |   |
-|   | [ Log in ]                               |   |
-|   | No account? Register here.               |   |
-|   | Test account: test@clinic.test / test123 |   |
-|   +------------------------------------------+   |
-|                                                  |
-+--------------------------------------------------+
-```
+![Login screen](wireframes/png/01-login.png)
 
-Card is 640 px wide, centered. Error text appears in red under each field.
+The card is 640 px wide and centered. The form has email and password fields, a login button and a link to the register page. Client and server validation show an error under the field.
 
 ## 2. Register
 
-```
-+--------------------------------------------------+
-| Clinic Booking      Home  Login  Register        |
-+--------------------------------------------------+
-|                                                  |
-|   +------------------------------------------+   |
-|   | Create Account                           |   |
-|   | Full name [________________]             |   |
-|   | Email     [________________]             |   |
-|   | Password  [________________]             |   |
-|   | Confirm   [________________]             |   |
-|   | [ Register ]                             |   |
-|   | Already have an account? Log in here.    |   |
-|   +------------------------------------------+   |
-|                                                  |
-+--------------------------------------------------+
-```
+![Register screen](wireframes/png/02-register.png)
 
-Same card and spacing as login. Password helper text says "at least 6 characters".
+The register card uses the same width and spacing as login. It contains full name, email, password and confirm password. The password helper says at least 6 characters.
 
 ## 3. Dashboard
 
-```
-+--------------------------------------------------+
-| Clinic Booking  Home Dashboard Appointments Add  |
-+--------------------------------------------------+
-| Welcome, Test User                               |
-| You have 2 appointment(s) booked.                |
-| [ View Appointments ] [ Add Appointment ]        |
-+--------------------------------------------------+
-```
+![Dashboard screen](wireframes/png/03-dashboard.png)
 
-Left-aligned content inside the 980 px wrap. Buttons sit in one row and wrap on mobile.
+The dashboard greets the logged-in user, shows the number of booked appointments and gives two actions: view the list or add a new appointment.
 
 ## 4. Appointment list
 
-```
-+--------------------------------------------------+
-| Clinic Booking  Home Dashboard Appointments Add  |
-+--------------------------------------------------+
-| My Appointments              [ Add Appointment ] |
-| +----------------------------------------------+ |
-| | Doctor | Date | Time | Reason | Status |Act|  |
-| | Dr...  | .... | .... | ...... | conf.. |E D|  |
-| | Dr...  | .... | .... | ...... | pend.. |E D|  |
-| +----------------------------------------------+ |
-+--------------------------------------------------+
-```
+![Appointment list screen](wireframes/png/04-appointments.png)
 
-Table on a white card with light grey header. On mobile the table scrolls sideways. Actions are text links "Edit" and "Delete".
+Appointments appear in a white table with doctor, specialty, date, time, reason, status and actions. The status column uses a green pill for confirmed and an amber pill for pending. Edit and delete are text links.
 
-## 5. Add form
+## 5. Add appointment
 
-```
-+--------------------------------------------------+
-| Clinic Booking  Home Dashboard Appointments Add  |
-+--------------------------------------------------+
-| +------------------------------------------+     |
-| | New Appointment                          |     |
-| | Patient name [_______________]           |     |
-| | Patient email [______________]           |     |
-| | Doctor [ Choose a doctor  v ]            |     |
-| | Date [yyyy-mm-dd]  Time [hh:mm]          |     |
-| | Reason for visit                         |     |
-| | [_________________________]              |     |
-| | Status [ Pending v ]                     |     |
-| | [ Save Appointment ] [ Cancel ]          |     |
-| +------------------------------------------+     |
-+--------------------------------------------------+
-```
+![Add appointment screen](wireframes/png/05-add-appointment.png)
 
-Date and time sit side by side in a flex row. The doctor list comes from the doctors table.
+The add form contains patient name, patient email, doctor, date, time, reason and status. Date and time sit side by side. The doctor list comes from the doctors table.
 
-## 6. Edit form
+## 6. Edit appointment
 
-Same layout as the add form. H1 is "Edit Appointment". The date, time, reason and status fields are filled with the saved values. The button says "Update Appointment". A hidden id field is not drawn in Figma.
+![Edit appointment screen](wireframes/png/06-edit-appointment.png)
+
+The edit form uses the same layout as the add form. The fields are filled with the saved values and the button says Update Appointment.
 
 ## 7. Delete confirmation
 
-```
-+--------------------------------------------------+
-| Clinic Booking  Home Dashboard Appointments Add  |
-+--------------------------------------------------+
-|   +------------------------------------------+   |
-|   | Delete Appointment                       |   |
-|   | Are you sure you want to delete this?    |   |
-|   | Dr. Ahmed Khan - 2026-12-20 at 09:30     |   |
-|   | Annual checkup                           |   |
-|   | [ Yes, delete ] [ Cancel ]               |   |
-|   +------------------------------------------+   |
-+--------------------------------------------------+
-```
+![Delete confirmation screen](wireframes/png/07-delete-appointment.png)
 
-The delete button is red (#B3261E). The cancel button returns to the list.
+The delete page shows the doctor, date, time and reason before the user confirms. The destructive button is red and the cancel button returns to the list.
+
+## 8. Mobile frames
+
+![Mobile dashboard and appointment list](wireframes/png/08-responsive.png)
+
+Below 700 px the header wraps, buttons stack, cards use smaller padding and the appointment table scrolls sideways. The two mobile frames show the dashboard and the appointment list at 390 x 844.

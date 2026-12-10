@@ -42,6 +42,13 @@ function mdToHtml(md) {
             inTable = false;
         }
 
+        const image = line.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
+        if (image) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push('<figure><img src="' + esc(image[2]) + '" alt="' + esc(image[1]) + '"><figcaption>' + esc(image[1]) + '</figcaption></figure>');
+            continue;
+        }
+
         if (/^### /.test(line)) { out.push('<h3>' + esc(line.slice(4)) + '</h3>'); continue; }
         if (/^## /.test(line)) { out.push('<h2>' + esc(line.slice(3)) + '</h2>'); continue; }
         if (/^# /.test(line)) { out.push('<h1>' + esc(line.slice(2)) + '</h1>'); continue; }
@@ -77,7 +84,11 @@ const sections = [
 ];
 
 const body = sections.map((s) => {
-    return '<section class="section ' + s.cls + '"><h1 class="section-title">' + esc(s.title) + '</h1>' + mdToHtml(read(s.file)) + '</section>';
+    let content = mdToHtml(read(s.file));
+    if (s.file === 'docs/wireframes.md') {
+        content = content.replace(/<h2>([\s\S]*?)<\/h2>\s*(?:<div class="gap"><\/div>\s*)?<figure>[\s\S]*?<\/figure>\s*(?:<div class="gap"><\/div>\s*)?<p>[\s\S]*?<\/p>/g, (block) => '<div class="wire-block">' + block + '</div>');
+    }
+    return '<section class="section ' + s.cls + '"><h1 class="section-title">' + esc(s.title) + '</h1>' + content + '</section>';
 }).join('\n');
 
 const html = `<!DOCTYPE html>
@@ -114,6 +125,10 @@ th { background: #e8edf3; }
 .plan table { font-size: 7.5px; margin: 3px 0; }
 .plan th, .plan td { padding: 2px; }
 .plan pre { font-size: 7px; line-height: 1.15; margin: 3px 0; }
+figure { margin: 4px 0 8px; page-break-inside: avoid; text-align: center; }
+figure img { display: block; width: 88%; margin: 0 auto; border: 1px solid #cfd6df; border-radius: 3px; }
+figcaption { font-size: 9px; color: #555; margin-top: 2px; }
+.wire-block { break-inside: avoid; page-break-inside: avoid; }
 </style>
 </head>
 <body>
