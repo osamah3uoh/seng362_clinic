@@ -120,8 +120,11 @@ th { background: #e8edf3; }
 <div class="cover">
 <h1>SENG 362 Project Report</h1>
 <p>Clinic Appointment Booking</p>
-<p>Web-Based Applications - 2.5 marks</p>
-<p>Student: [YOUR NAME]</p>
+<p>Web Engineering - 2.5 marks</p>
+<p>Student: Osamah Abdulaziz Al-Anzi</p>
+<p>Student ID: s202102130</p>
+<p>Instructor: Dr. Mohammad Abrar</p>
+<p>University of Hail</p>
 <p>Date: ${new Date().toISOString().slice(0, 10)}</p>
 </div>
 ${body}

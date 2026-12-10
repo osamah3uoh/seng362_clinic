@@ -2,8 +2,12 @@
 
 A small dynamic web application for booking and managing clinic appointments. Built with plain PHP, MySQL, HTML, CSS and JavaScript. No framework and no Composer.
 
-Student name: [YOUR NAME]
-Student email: [YOUR EMAIL]
+Student name: Osamah Abdulaziz Al-Anzi
+Student ID: s202102130
+Student email: s202102130@uoh.edu.sa
+Course: SENG 362 - Web Engineering
+Instructor: Dr. Mohammad Abrar
+GitHub: osamah3uoh
 
 ## Features
 

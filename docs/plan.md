@@ -1,6 +1,6 @@
 # One-Page Project Plan
 
-Project: Clinic appointment booking (SENG 362, 2.5 marks). Student: [YOUR NAME]. Work done alone.
+Project: Clinic appointment booking (SENG 362, 2.5 marks). Student: Osamah Abdulaziz Al-Anzi (s202102130). Work done alone.
 
 ## Requirements
 
